@@ -2,7 +2,7 @@ import requests
 import logging
 import datetime
 
-from app.settings import API_URL, ACCESS_TOKEN
+from utils.settings import API_URL, ACCESS_TOKEN
 logging.basicConfig(level=logging.INFO)
 
 logger = logging.getLogger(__name__)

@@ -1,5 +1,5 @@
 from flask import Flask, render_template, abort
-from app.db import get_link_by_id
+from utils.db import get_link_by_id
 import json
 
 app = Flask(__name__)
