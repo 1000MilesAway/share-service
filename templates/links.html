@@ -2,134 +2,57 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ссылки для分享</title>
+    <title>Мои ссылки</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         body {
+            background: #f8f9fa;
             font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
+            text-align: center;
+            padding-top: 50px;
+        }
+        .link-btn {
+            margin: 10px 0;
+            font-size: 18px;
+            border-radius: 10px;
+            padding: 15px;
+            transition: transform 0.2s;
+        }
+        .link-btn:hover {
+            transform: scale(1.03);
         }
         .container {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            margin: 20px 0;
-        }
-        .header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        .header h1 {
-            color: #333;
-            margin-bottom: 10px;
-        }
-        .header p {
-            color: #666;
-            font-size: 16px;
-        }
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin-bottom: 30px;
-        }
-        .service-btn {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            border: none;
-            border-radius: 10px;
-            color: white;
-            font-weight: bold;
-            text-decoration: none;
-            text-align: center;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            min-height: 100px;
-        }
-        .service-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-        }
-        .service-btn i {
-            font-size: 24px;
-            margin-bottom: 10px;
-        }
-        .service-name {
-            font-size: 14px;
-            margin-top: 5px;
-            opacity: 0.9;
-        }
-        /* Цвета для разных сервисов */
-        .youtube { background: linear-gradient(45deg, #FF0000, #CC0000); }
-        .youtube:hover { background: linear-gradient(45deg, #CC0000, #990000); }
-        
-        .spotify { background: linear-gradient(45deg, #1DB954, #1ED760); }
-        .spotify:hover { background: linear-gradient(45deg, #1AA34A, #1DB954); }
-        
-        .apple-music { background: linear-gradient(45deg, #FA243C, #FF2D55); }
-        .apple-music:hover { background: linear-gradient(45deg, #E01A32, #FA243C); }
-        
-        .vk { background: linear-gradient(45deg, #4A76A8, #5B88BD); }
-        .vk:hover { background: linear-gradient(45deg, #3B5998, #4A76A8); }
-        
-        .yandex-music { background: linear-gradient(45deg, #FFCC00, #FFDD44); color: #333; }
-        .yandex-music:hover { background: linear-gradient(45deg, #FFDD44, #FFEE88); color: #000; }
-        
-        .soundcloud { background: linear-gradient(45deg, #FF7700, #FF5500); }
-        .soundcloud:hover { background: linear-gradient(45deg, #FF5500, #FF3300); }
-        
-        .default { background: linear-gradient(45deg, #667eea, #764ba2); }
-        .default:hover { background: linear-gradient(45deg, #5a6fd8, #667eea); }
-        
-        .back-btn {
-            display: inline-block;
-            padding: 12px 25px;
-            background: #6c757d;
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            transition: background 0.3s ease;
-        }
-        .back-btn:hover {
-            background: #5a6268;
-        }
-        .footer {
-            text-align: center;
-            margin-top: 30px;
+            max-width: 400px;
+            margin: auto;
         }
     </style>
-    <!-- Font Awesome для иконок -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
     <div class="container">
-        <div class="header">
-            <h1>🎵 Доступные сервисы</h1>
-            <p>Выберите платформу для прослушивания</p>
-        </div>
-
-        <div class="services-grid">
-            {% for service_name, url in link.items() %}
-            <a href="{{ url }}" target="_blank" class="service-btn {{ service_name|lower }}">
-                {{ service_name|title }}
-                <span class="service-name">Перейти к прослушиванию</span>
-            </a>
-            {% endfor %}
-        </div>
-
-        <div class="footer">
-            <a href="/" class="back-btn">
-                <i class="fas fa-arrow-left"></i> Назад к списку
-            </a>
-        </div>
+        <h2 class="mb-4">Слушать трек:</h2>
+        
+        {% set names = {
+            "spotify": "Spotify",
+            "yandex": "Яндекс Музыка",
+            "deezer": "Deezer",
+            "youtube": "YouTube Music",
+            "apple": "Apple Music",
+            "amazon": "Amazon Music",
+            "shazam": "Shazam",
+            "bandcamp": "Bandcamp",
+            "soundcloud": "Soundcloud",
+            "tidal": "Tidal",
+            "mts": "МТС Музыка",
+            "tiktok": "TikTok"
+        } %}
+        
+        {% for name, url in link.items() %}
+            {% if url %}
+                <a href="{{ url }}" target="_blank" class="btn btn-primary btn-lg w-100 link-btn">
+                    {{ names[name] if name in names else name }}
+                </a>
+            {% endif %}
+        {% endfor %}
     </div>
 </body>
 </html>
