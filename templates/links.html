@@ -25,10 +25,20 @@
             max-width: 400px;
             margin: auto;
         }
+        .cover-img {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
     </style>
 </head>
 <body>
     <div class="container">
+        
+        {% if img %}
+            <img src="{{ img }}" alt="Cover" class="cover-img">
+        {% endif %}
+        
         <h2 class="mb-4">Слушать трек:</h2>
         
         {% set names = {

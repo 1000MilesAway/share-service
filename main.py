@@ -11,12 +11,13 @@ def show_link(link_id):
     """Страница с ссылкой по ID"""
     data = get_link_by_id(link_id)
     
-    urls = json.loads(data['urls'])
     
+    urls = json.loads(data['urls'])
+    img = json.loads(data['img']) 
     if urls is None:
         abort(404, description=f"Ссылка с ID {link_id} не найдена")
     
-    return render_template('links.html', link=urls)
+    return render_template('links.html', link=urls, img=img)
 
 @app.errorhandler(404)
 def not_found(error):
