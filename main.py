@@ -13,7 +13,7 @@ def show_link(link_id):
     
     
     urls = json.loads(data['urls'])
-    img = json.loads(data['img']) 
+    img = data['img']
     if urls is None:
         abort(404, description=f"Ссылка с ID {link_id} не найдена")
     

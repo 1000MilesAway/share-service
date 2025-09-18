@@ -30,4 +30,4 @@ def create_link():
 
 
 if __name__ == '__main__':
-    create_link()
+    get_link_by_id("5e065538a7f84d64a1fbdfa39c02d885")
