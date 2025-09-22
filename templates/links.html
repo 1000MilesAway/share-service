@@ -2,16 +2,16 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Мои ссылки</title>
+    <title>{{ title }}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
     <style>
         body {
-            background: linear-gradient(135deg, #1e1e2f, #2a2a40);
+            background: #1C1C1E;
             font-family: Consolas, monospace;
             text-align: center;
-            padding-top: 50px;
-            color: white;
+            padding-top: 40px;
+            color: #F5F5F7;
         }
         .container {
             max-width: 400px;
@@ -19,42 +19,71 @@
         }
         .cover-img {
             width: 100%;
-            border-radius: 20px;
-            margin-bottom: 25px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.5);
         }
-        h2 {
-            margin-bottom: 25px;
-            font-weight: bold;
-            font-size: 22px;
+        .track-title {
+            white-space: pre-line;
+            margin-bottom: 20px;
+            font-size: 20px;
+            font-weight: 600;
+            color: #F5F5F7;
         }
         .link-btn {
-            margin: 12px 0;
-            font-size: 18px;
-            border-radius: 12px;
-            padding: 15px;
-            font-weight: 600;
-            transition: all 0.25s ease;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-            background: linear-gradient(135deg, #6C63FF, #9D84FF);
+            margin: 8px 0;
+            font-size: 16px;
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: 400;
+            transition: all 0.2s ease;
+            background: #2979FF;
             border: none;
             color: white;
         }
         .link-btn:hover {
-            transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+            transform: translateY(-2px);
+            background: #1E63D9;
         }
-        .telegram-link {
-            margin-top: 60px;
-            margin-bottom: 40px;
-            font-size: 32px;
+        .share-btn {
+            margin: 15px 0 20px 0;
+            font-size: 16px;
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: 500;
+            background: transparent;
+            border: 1px solid #F5F5F7;
+            color: #F5F5F7;
+            transition: all 0.2s ease;
+        }
+        .share-btn:hover {
+            background: #2a2a2d;
+        }
+        .telegram-btn {
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 16px;
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: 500;
+            background: #24A1DE;
+            border: none;
             color: white;
-            transition: transform 0.2s, color 0.2s;
-            display: inline-block;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
         }
-        .telegram-link:hover {
-            transform: scale(1.15);
-            color: #24A1DE;
+        .telegram-btn:hover {
+            background: #1d82b5;
+            transform: translateY(-2px);
+        }
+        .footer-note {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #aaa;
         }
     </style>
 </head>
@@ -65,7 +94,9 @@
             <img src="{{ img }}" alt="Cover" class="cover-img">
         {% endif %}
         
-        <h2>Слушать трек:</h2>
+        {% if title %}
+            <h2 class="track-title">{{ title }}</h2>
+        {% endif %}
         
         {% set names = {
             "spotify": "Spotify",
@@ -84,15 +115,38 @@
         
         {% for name, url in link.items() %}
             {% if url %}
-                <a href="{{ url }}" target="_blank" class="btn btn-lg w-100 link-btn">
+                <a href="{{ url }}" target="_blank" class="btn w-100 link-btn">
                     {{ names[name] if name in names else name }}
                 </a>
             {% endif %}
         {% endfor %}
         
-        <a href="https://t.me/linkulus_bot" target="_blank" class="telegram-link">
-            <i class="fab fa-telegram"></i>
+        <!-- Share button -->
+        <button id="shareBtn" class="btn w-100 share-btn" onclick="copyLink()">
+            <i class="fa-regular fa-clone"></i> <span id="shareText">Share this page</span>
+        </button>
+        
+        <!-- Telegram button -->
+        <a href="https://t.me/linkulus_bot" target="_blank" class="btn telegram-btn">
+            <i class="fab fa-telegram"></i> Linkulus_bot
         </a>
+        
+        <div class="footer-note">
+            This page was generated by Linkulus_bot
+        </div>
     </div>
+    
+    <script>
+        function copyLink() {
+            const btn = document.getElementById("shareBtn");
+            const text = document.getElementById("shareText");
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                text.textContent = "Скопировано!";
+                setTimeout(() => {
+                    text.textContent = "Share this page";
+                }, 2000);
+            });
+        }
+    </script>
 </body>
 </html>

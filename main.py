@@ -13,11 +13,17 @@ def show_link(link_id):
     
     
     urls = json.loads(data['urls'])
+    title = data['title']
     img = data['img']
     if urls is None:
         abort(404, description=f"Ссылка с ID {link_id} не найдена")
     
-    return render_template('links.html', link=urls, img=img)
+    urls_to_template = {}
+    for k, v in urls.items():
+        if v:
+            urls_to_template[k] = v["url"]
+    
+    return render_template('links.html', link=urls_to_template, img=img, title=title)
 
 @app.errorhandler(404)
 def not_found(error):
