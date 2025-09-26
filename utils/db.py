@@ -13,6 +13,8 @@ def get_link_by_id(id):
         "uid": id
     }
     response = requests.get(f"{API_URL}/share/get", headers={'Authorization': f'Bearer {ACCESS_TOKEN}'}, json=data)
+    if response.status_code == 404:
+        raise ValueError
     response.raise_for_status()
     return response.json()
 

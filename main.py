@@ -5,15 +5,17 @@ import json
 app = Flask(__name__)
 
 @app.route('/')
-def main_page():
+def main_page(link_id):
     """Страница с ссылкой по ID"""
     return render_template('index.html')
 
 @app.route('/share/<link_id>')
 def show_link(link_id):
     """Страница с ссылкой по ID"""
-    data = get_link_by_id(link_id)
-    
+    try:
+        data = get_link_by_id(link_id)
+    except ValueError as e:
+        return render_template('error.html')
     
     urls = json.loads(data['urls'])
     title = data['title']
