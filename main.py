@@ -4,7 +4,10 @@ import json
 
 app = Flask(__name__)
 
-
+@app.route('/')
+def main_page():
+    """Страница с ссылкой по ID"""
+    return render_template('index.html')
 
 @app.route('/share/<link_id>')
 def show_link(link_id):
