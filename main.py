@@ -5,7 +5,7 @@ import json
 app = Flask(__name__)
 
 @app.route('/')
-def main_page(link_id):
+def main_page():
     """Страница с ссылкой по ID"""
     return render_template('index.html')
 
