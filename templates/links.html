@@ -142,7 +142,7 @@
             const btn = document.getElementById("shareBtn");
             const text = document.getElementById("shareText");
             navigator.clipboard.writeText(window.location.href).then(() => {
-                text.textContent = "Скопировано!";
+                text.textContent = "Link copied!";
                 setTimeout(() => {
                     text.textContent = "Share this page";
                 }, 2000);
