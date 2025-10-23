@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Создать ссылку — Linkulus</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #1C1C1E;
+            font-family: Consolas, monospace;
+            text-align: center;
+            padding-top: 40px;
+            color: #F5F5F7;
+        }
+        .container {
+            max-width: 450px;
+            margin: auto;
+        }
+        .input-group {
+            margin-top: 25px;
+        }
+        input.form-control {
+            background: #2A2A2D;
+            border: none;
+            color: #F5F5F7;
+            font-size: 15px;
+            border-radius: 10px 0 0 10px;
+        }
+        input.form-control:focus {
+            outline: none;
+            box-shadow: none;
+        }
+        .submit-btn {
+            border-radius: 0 10px 10px 0;
+            background: #2979FF;
+            border: none;
+            color: white;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .submit-btn:hover {
+            background: #1E63D9;
+        }
+        .status-msg {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        a.back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        a.back-btn:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Создать новую ссылку</h2>
+        <p>Вставь ссылку, и бот создаст для неё страницу</p>
+
+        <form id="linkForm">
+            <div class="input-group">
+                <input type="url" class="form-control" id="inputLink" placeholder="Вставьте ссылку..." required>
+                <button class="btn submit-btn" type="submit">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </form>
+
+        <div id="status" class="status-msg"></div>
+
+        <a href="/" class="back-btn"><i class="fa-solid fa-arrow-left"></i> На главную</a>
+    </div>
+
+<script>
+    const form = document.getElementById('linkForm');
+    const input = document.getElementById('inputLink');
+    const status = document.getElementById('status');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const link = input.value.trim();
+        if (!link) return;
+
+        status.textContent = "⏳ Отправка ссылки...";
+        status.style.color = "#aaa";
+
+        try {
+            const response = await fetch("/api/create_link", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ url: link })
+            });
+
+            const data = await response.json();
+            if (response.ok && data.multilink) {
+                status.innerHTML = `
+                    ✅ Ссылка создана!<br>
+                    <a href="${data.multilink}" target="_blank" 
+                       class="btn btn-success mt-3"
+                       style="background:#2979FF; border:none; border-radius:10px;">
+                       <i class="fa-solid fa-link"></i> Открыть страницу
+                    </a>
+                `;
+                status.style.color = "#00FF88";
+                input.value = "";
+            } else {
+                throw new Error(data.error || "Ошибка при создании ссылки");
+            }
+        } catch (err) {
+            status.textContent = "❌ " + err.message;
+            status.style.color = "#FF5555";
+        }
+    });
+</script>
+
+
+</body>
+</html>
