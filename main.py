@@ -1,6 +1,7 @@
-from flask import Flask, render_template, abort
+from flask import Flask, render_template, abort, request, jsonify
 from utils.db import get_link_by_id
 import json
+import requests
 
 app = Flask(__name__)
 
@@ -29,6 +30,51 @@ def show_link(link_id):
             urls_to_template[k] = v["url"]
     
     return render_template('links.html', link=urls_to_template, img=img, title=title)
+
+@app.route('/search')
+def create_page():
+    """Страница для отправки ссылки в API"""
+    return render_template('search.html')
+
+API_URL = "http://localhost:8000/search/front"
+
+
+@app.route('/api/create_link', methods=['POST'])
+def api_create_link():
+    """Прокси: принимает URL, вызывает внешний API, возвращает multilink"""
+    try:
+        data = request.get_json()
+        if not data or 'url' not in data:
+            return jsonify({"error": "Missing 'url'"}), 400
+
+        resp = requests.post(API_URL, json={"url": data["url"]}, timeout=100)
+
+        if resp.status_code != 200:
+            return jsonify({
+                "error": f"External API returned {resp.status_code}",
+                "details": resp.text
+            }), 502
+
+        api_data = resp.json()
+        multilink = api_data.get("multilink")
+        if not multilink:
+            return jsonify({"error": "API did not return 'multilink'"}), 500
+
+        # Возвращаем сразу готовую ссылку и метаданные
+        return jsonify({
+            "multilink": multilink,
+            "title": api_data.get("title"),
+            "image": api_data.get("media_data", {}).get("image")
+        })
+
+    except requests.exceptions.Timeout:
+        return jsonify({"error": "External API timeout"}), 504
+    except requests.exceptions.RequestException as e:
+        return jsonify({"error": "External API request failed", "details": str(e)}), 500
+    except Exception as e:
+        return jsonify({"error": "Unexpected error", "details": str(e)}), 500
+
+
 
 @app.errorhandler(404)
 def not_found(error):
