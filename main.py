@@ -46,7 +46,7 @@ def api_create_link():
         if not data or 'url' not in data:
             return jsonify({"error": "Missing 'url'"}), 400
 
-        resp = requests.post(f"{API_URL}/search/front", json={"url": data["url"]}, timeout=100)
+        resp = requests.post(f"{API_URL}/search/front", json={"url": data["url"]}, timeout=10)
 
         if resp.status_code != 200:
             return jsonify({
