@@ -3,6 +3,7 @@ from utils.db import get_link_by_id
 import json
 import requests
 
+from utils.settings import API_URL
 app = Flask(__name__)
 
 @app.route('/')
@@ -36,8 +37,6 @@ def create_page():
     """Страница для отправки ссылки в API"""
     return render_template('search.html')
 
-API_URL = "http://localhost:8000/search/front"
-
 
 @app.route('/api/create_link', methods=['POST'])
 def api_create_link():
@@ -47,7 +46,7 @@ def api_create_link():
         if not data or 'url' not in data:
             return jsonify({"error": "Missing 'url'"}), 400
 
-        resp = requests.post(API_URL, json={"url": data["url"]}, timeout=100)
+        resp = requests.post(f"{API_URL}/search/front", json={"url": data["url"]}, timeout=100)
 
         if resp.status_code != 200:
             return jsonify({
