@@ -40,13 +40,24 @@ def create_page():
 
 @app.route('/api/create_link', methods=['POST'])
 def api_create_link():
-    """Прокси: принимает URL, вызывает внешний API, возвращает multilink"""
+    """Proxy endpoint: accepts URL or text query, calls external API, returns multilink"""
     try:
         data = request.get_json()
-        if not data or 'url' not in data:
-            return jsonify({"error": "Missing 'url'"}), 400
+        if not data:
+            return jsonify({"error": "Missing request body"}), 400
 
-        resp = requests.post(f"{API_URL}/search/front", json={"url": data["url"]}, timeout=10)
+        # Determine which field is provided
+        if 'url' in data:
+            payload = {"url": data["url"]}
+            endpoint = f"{API_URL}/search/front"
+        elif 'query' in data:
+            payload = {"url": data["query"]}
+            endpoint = f"{API_URL}/search/front/query"
+        else:
+            return jsonify({"error": "Missing 'url' or 'query'"}), 400
+
+        # Call external API
+        resp = requests.post(endpoint, json=payload, timeout=10)
 
         if resp.status_code != 200:
             return jsonify({
@@ -55,11 +66,12 @@ def api_create_link():
             }), 502
 
         api_data = resp.json()
+
         multilink = api_data.get("multilink")
         if not multilink:
             return jsonify({"error": "API did not return 'multilink'"}), 500
 
-        # Возвращаем сразу готовую ссылку и метаданные
+        # Return result
         return jsonify({
             "multilink": multilink,
             "title": api_data.get("title"),
@@ -68,10 +80,18 @@ def api_create_link():
 
     except requests.exceptions.Timeout:
         return jsonify({"error": "External API timeout"}), 504
+
     except requests.exceptions.RequestException as e:
-        return jsonify({"error": "External API request failed", "details": str(e)}), 500
+        return jsonify({
+            "error": "External API request failed",
+            "details": str(e)
+        }), 500
+
     except Exception as e:
-        return jsonify({"error": "Unexpected error", "details": str(e)}), 500
+        return jsonify({
+            "error": "Unexpected error",
+            "details": str(e)
+        }), 500
 
 
 
