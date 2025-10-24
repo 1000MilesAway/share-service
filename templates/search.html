@@ -122,10 +122,12 @@
     const modeText = document.getElementById('modeText');
     let currentMode = 'url';
 
-    // Toggle modes
+    // Toggle between modes
     modeLink.addEventListener('click', () => {
         currentMode = 'url';
         input.placeholder = "Paste link here...";
+        input.value = ""; // clear input
+        status.textContent = ""; // clear status
         modeLink.classList.add('active');
         modeText.classList.remove('active');
     });
@@ -133,6 +135,8 @@
     modeText.addEventListener('click', () => {
         currentMode = 'query';
         input.placeholder = "Type your search query...";
+        input.value = ""; // clear input
+        status.textContent = ""; // clear status
         modeText.classList.add('active');
         modeLink.classList.remove('active');
     });
